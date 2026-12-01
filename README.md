@@ -132,7 +132,7 @@ message. All other checks continue.
 ### From source (requires Go 1.21+)
 
 ```bash
-git clone https://github.com/PhoenixPlatformHQ/dns-doctor
+git clone https://github.com/Serdhub/dns-doctor
 cd dns-doctor
 make build
 # Move the binary somewhere on your PATH with the kubectl plugin prefix:
@@ -142,7 +142,7 @@ mv kubectl-dns_doctor /usr/local/bin/kubectl-dns_doctor
 ### Pre-built binary
 
 Download the binary for your platform from the
-[GitHub Releases page](https://github.com/PhoenixPlatformHQ/dns-doctor/releases).
+[GitHub Releases page](https://github.com/Serdhub/dns-doctor/releases).
 
 Rename it `kubectl-dns_doctor` (or `kubectl-dns_doctor.exe` on Windows) and
 place it on your `PATH`. kubectl discovers plugins by prefix: any executable
@@ -276,11 +276,13 @@ Every release includes:
 - **GitHub Artifact Attestations** — build provenance for every release
   archive, produced automatically by the release workflow using
   [GitHub Artifact Attestations](https://docs.github.com/en/actions/security-guides/using-artifact-attestations-to-establish-provenance-for-builds).
-  Verify with:
+  For v0.1.0, use the owner from the original build:
   ```bash
   gh attestation verify dns-doctor_0.1.0_linux_amd64.tar.gz \
     --owner PhoenixPlatformHQ
   ```
+  For releases built after the transfer, replace `<archive>` with the downloaded
+  file name and run `gh attestation verify <archive> --repo Serdhub/dns-doctor`.
 
 Binaries are **not** GPG-signed or Cosign-signed in this release.
 
