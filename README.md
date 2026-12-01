@@ -276,11 +276,13 @@ Every release includes:
 - **GitHub Artifact Attestations** — build provenance for every release
   archive, produced automatically by the release workflow using
   [GitHub Artifact Attestations](https://docs.github.com/en/actions/security-guides/using-artifact-attestations-to-establish-provenance-for-builds).
-  Verify with:
+  For v0.1.0, use the owner from the original build:
   ```bash
   gh attestation verify dns-doctor_0.1.0_linux_amd64.tar.gz \
-    --owner Serdhub
+    --owner PhoenixPlatformHQ
   ```
+  For releases built after the transfer, replace `<archive>` with the downloaded
+  file name and run `gh attestation verify <archive> --repo Serdhub/dns-doctor`.
 
 Binaries are **not** GPG-signed or Cosign-signed in this release.
 
