@@ -325,3 +325,5 @@ make lint
    [Tested environment](#tested-environment).
 
 ---
+
+Need structured AI prompts for incident troubleshooting? → [DevOps AI Prompt Pack](https://serdhub.gumroad.com/l/devops-ai-prompt-pack) (free sample included)
